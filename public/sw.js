@@ -2,8 +2,8 @@
 // Records are not cached here: the app keeps them on the device and sends them to the
 // server database itself. Files are fetched from the network first, so a new version
 // shows at once; the saved copy is used only when the network is not there.
-const CACHE = 'baithak-v1';
-const APP_FILES = ['./', 'index.html', 'styles.css', 'parser.js', 'ledger.js', 'i18n.js', 'app.js',
+const CACHE = 'baithak-v2';
+const APP_FILES = ['./', 'index.html', 'styles.css', 'parser.js', 'ledger.js', 'i18n.js', 'crowd.js', 'app.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 

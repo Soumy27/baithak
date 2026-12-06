@@ -37,7 +37,7 @@ Without Docker:
 
 ```bash
 npm start      # or: npm run dev   (restarts by itself when server code changes)
-npm test   # 68 tests: parser, ledger, register, interest, group health, translations, database and API
+npm test   # 83 tests: parser, ledger, register, interest, group health, translations, database and API
 ```
 
 Node 22.5 or newer stores the ledger in SQLite (`data/baithak.db`, built into Node, nothing to install). Older Node versions (18+) use a JSON file (`data/baithak.json`) with the same behaviour. Set `DATA_DIR` to keep the data somewhere else.
@@ -155,3 +155,7 @@ The Vercel link has no server API, so records stay on each device. For Docker or
   - `POST /api/sms` sends a member's balance slip by SMS if `SMS_API_KEY` and `SMS_API_URL` are set; otherwise it shows "SMS key not set".
 
 `test/fixtures.js` holds a sample group used only by the automated tests.
+
+## Credits
+
+The walking crowd on the Meeting and Welcome screens (`public/crowd.js`) is adapted from [Skiper UI](https://skiper-ui.com) "Skiper 39", inspired by [Zadvorsky's CodePen](https://codepen.io/zadvorsky/pen/xxwbBQV) and [Open Peeps](https://www.openpeeps.com/). The figures are drawn in code.

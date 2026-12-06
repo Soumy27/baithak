@@ -200,3 +200,16 @@ test('http: with ACCESS_PIN set, the ledger API needs the PIN', async () => {
     assert.equal((await (await fetch(base + '/api/config')).json()).pinRequired, true);
   } finally { server.close(); store.close(); }
 });
+
+test('http: an oversized save is answered with 413, not a dropped connection', async () => {
+  const store = openStore(tempDir());
+  const server = createServer({ store });
+  await new Promise((r) => server.listen(0, r));
+  try {
+    const r = await fetch(`http://127.0.0.1:${server.address().port}/api/state`, { method: 'PUT', body: 'x'.repeat(6 * 1024 * 1024) });
+    assert.equal(r.status, 413);
+  } finally {
+    server.close();
+    store.close();
+  }
+});

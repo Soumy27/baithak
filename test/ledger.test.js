@@ -343,3 +343,14 @@ test('review 3: no-loan interest dropped, loan check ignores word order, "milake
   const o = say(g2, mt2, 'Meena ko 2000 loan, Sunita 1500 bachat');
   assert.deepEqual(o.entries.map((e) => e.type).sort(), ['loan', 'saving'], 'the saving pays for the loan whatever the order');
 });
+
+test('a line for a member who left the group never crashes the maths', () => {
+  const g = fresh();
+  const mt = L.newMeeting('2026-12-06');
+  const id = g.members[0].id;
+  mt.batches.push({ id: 'bx', text: '', notes: [], entries: [{ memberId: 'gone', type: 'saving', amount: 100 }, { memberId: id, type: 'saving', amount: 100 }],
+    attendance: [{ memberId: 'gone', present: true }] });
+  const s = L.computeState(g, mt);
+  assert.equal(s.totals.saving, 100);
+  assert.equal(s.rows[id].saving, 100);
+});
